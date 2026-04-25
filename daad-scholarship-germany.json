@@ -1,0 +1,38 @@
+{
+  "title": "DAAD Scholarship – Germany",
+  "date_added": "2026-04-22",
+  "status": "open",
+  "country": "Germany",
+  "flag": "🇩🇪",
+  "level": ["ms", "phd"],
+  "funding_type": "Fully Funded",
+  "amount": "€934/month + extras",
+  "deadline": "November 15, 2026",
+  "duration": "1–3 Years",
+  "host": "German Universities",
+  "field": "All Fields",
+  "description": "Fully funded postgraduate scholarships for international students at top German universities covering tuition, stipend, and health insurance.",
+  "full_description": "The DAAD (German Academic Exchange Service) scholarship is one of the most prestigious fully-funded awards for international postgraduate students. It covers all costs for master's and doctoral programmes at top German universities.",
+  "benefits": [
+    { "icon": "💰", "title": "Monthly Stipend", "desc": "€934/month for graduates, €1,200/month for doctoral candidates" },
+    { "icon": "🏥", "title": "Health Insurance", "desc": "Full health, accident and personal liability insurance" },
+    { "icon": "✈️", "title": "Travel Allowance", "desc": "Return travel costs to Germany covered" },
+    { "icon": "📚", "title": "Tuition Waived", "desc": "No tuition fees required at state universities" }
+  ],
+  "requirements": [
+    { "icon": "🎓", "title": "Academic Degree", "desc": "Above-average bachelor's degree (equivalent to German grade 2.5 or better)" },
+    { "icon": "🗣️", "title": "Language", "desc": "German B1/B2 OR English C1 depending on programme language" },
+    { "icon": "📄", "title": "Motivation Letter", "desc": "Compelling research or study motivation letter (2–3 pages)" }
+  ],
+  "documents": ["Curriculum Vitae (CV)", "Motivation Letter", "Academic Transcripts", "Degree Certificates", "Language Certificate", "2 Reference Letters"],
+  "timeline": [
+    { "date": "August 2026", "title": "Application Opens", "desc": "Portal opens at funding.daad.de" },
+    { "date": "November 15, 2026", "title": "Application Deadline", "desc": "All documents must be submitted online" },
+    { "date": "April 2027", "title": "Results Announced", "desc": "Award letters sent to successful applicants" }
+  ],
+  "website": "https://www.daad.de",
+  "youtube_url": "",
+  "facebook_url": "",
+  "tags": ["europe", "fully", "ms", "phd", "germany"],
+  "featured": true
+}

@@ -1,0 +1,229 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Where media files (images) will be stored
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  # ── SCHOLARSHIPS ──
+  - name: "scholarships"
+    label: "Scholarships"
+    label_singular: "Scholarship"
+    folder: "scholarships"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "title"
+    summary: "{{title}} — {{country}} | Deadline: {{deadline}} | {{status}}"
+    sortable_fields: ["date_added", "title", "country", "deadline"]
+    view_filters:
+      - label: "Open"
+        field: status
+        pattern: "open"
+      - label: "Closing Soon"
+        field: status
+        pattern: "soon"
+      - label: "Closed"
+        field: status
+        pattern: "closed"
+      - label: "Fully Funded"
+        field: funding_type
+        pattern: "Fully Funded"
+    fields:
+      - label: "Scholarship Title"
+        name: "title"
+        widget: "string"
+        hint: "e.g. DAAD Scholarship – Germany"
+
+      - label: "Date Added"
+        name: "date_added"
+        widget: "datetime"
+        default: ""
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        hint: "Used to sort latest scholarships first"
+
+      - label: "Status"
+        name: "status"
+        widget: "select"
+        options:
+          - { label: "🟢 Open", value: "open" }
+          - { label: "🟡 Closing Soon", value: "soon" }
+          - { label: "🔴 Closed", value: "closed" }
+        default: "open"
+
+      - label: "Country"
+        name: "country"
+        widget: "select"
+        options:
+          - "USA"
+          - "China"
+          - "Taiwan"
+          - "Germany"
+          - "Italy"
+          - "Hungary"
+          - "Netherlands"
+          - "Austria"
+          - "UK"
+          - "Japan"
+          - "South Korea"
+          - "Turkey"
+          - "Canada"
+          - "Australia"
+          - "Sweden"
+          - "Switzerland"
+          - "France"
+          - "Norway"
+          - "Europe (Multiple)"
+          - "Other"
+
+      - label: "Country Flag Emoji"
+        name: "flag"
+        widget: "string"
+        hint: "Paste flag emoji e.g. 🇩🇪 🇺🇸 🇬🇧"
+        default: "🎓"
+
+      - label: "Level of Study"
+        name: "level"
+        widget: "select"
+        multiple: true
+        options:
+          - { label: "Bachelor's (BS)", value: "bs" }
+          - { label: "Master's (MS)", value: "ms" }
+          - { label: "PhD / Doctorate", value: "phd" }
+          - { label: "Internship", value: "internship" }
+          - { label: "Research", value: "research" }
+          - { label: "Postdoc", value: "postdoc" }
+        hint: "Select all that apply"
+
+      - label: "Funding Type"
+        name: "funding_type"
+        widget: "select"
+        options:
+          - "Fully Funded"
+          - "Partial Funding"
+          - "Tuition Only"
+          - "Stipend Only"
+        default: "Fully Funded"
+
+      - label: "Funding Amount"
+        name: "amount"
+        widget: "string"
+        hint: "e.g. €934/month or Full Tuition + Living"
+
+      - label: "Application Deadline"
+        name: "deadline"
+        widget: "string"
+        hint: "e.g. November 15, 2026"
+
+      - label: "Programme Duration"
+        name: "duration"
+        widget: "string"
+        hint: "e.g. 1–3 Years"
+
+      - label: "Host Institution"
+        name: "host"
+        widget: "string"
+        hint: "e.g. German Universities"
+
+      - label: "Field of Study"
+        name: "field"
+        widget: "string"
+        default: "All Fields"
+        hint: "e.g. Engineering, All Fields, STEM"
+
+      - label: "Short Description"
+        name: "description"
+        widget: "text"
+        hint: "2–3 sentences shown on the card (keep under 200 characters)"
+
+      - label: "Full Description"
+        name: "full_description"
+        widget: "markdown"
+        hint: "Detailed overview shown on the scholarship detail page"
+
+      - label: "Benefits"
+        name: "benefits"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Icon (emoji)", name: "icon", widget: "string", default: "💰" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "desc", widget: "string" }
+
+      - label: "Eligibility Requirements"
+        name: "requirements"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Icon (emoji)", name: "icon", widget: "string", default: "✅" }
+          - { label: "Requirement Title", name: "title", widget: "string" }
+          - { label: "Details", name: "desc", widget: "string" }
+
+      - label: "Required Documents"
+        name: "documents"
+        widget: "list"
+        field: { label: "Document", name: "item", widget: "string" }
+        hint: "e.g. CV, Motivation Letter, Transcripts"
+
+      - label: "Application Timeline"
+        name: "timeline"
+        widget: "list"
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "Date", name: "date", widget: "string", hint: "e.g. October 2026" }
+          - { label: "Milestone Title", name: "title", widget: "string" }
+          - { label: "Description", name: "desc", widget: "string" }
+
+      - label: "Official Website URL"
+        name: "website"
+        widget: "string"
+        hint: "Full URL e.g. https://www.daad.de"
+
+      - label: "YouTube Video URL (optional)"
+        name: "youtube_url"
+        widget: "string"
+        required: false
+        hint: "Link to your YouTube video about this scholarship"
+
+      - label: "Facebook Post URL (optional)"
+        name: "facebook_url"
+        widget: "string"
+        required: false
+        hint: "Link to your Facebook post about this scholarship"
+
+      - label: "Tags (for filtering)"
+        name: "tags"
+        widget: "list"
+        field: { label: "Tag", name: "tag", widget: "string" }
+        hint: "e.g. europe, fully, ms, phd — used for filtering on homepage"
+
+      - label: "Featured (show at very top)"
+        name: "featured"
+        widget: "boolean"
+        default: false
+        hint: "Toggle ON to pin this scholarship to the top"
+
+      - label: "Thumbnail Image (optional)"
+        name: "thumbnail"
+        widget: "image"
+        required: false
+        hint: "Upload a cover image for this scholarship"
+
+  # ── SITE SETTINGS ──
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "General Settings"
+        name: "general"
+        file: "settings/general.json"
+        fields:
+          - { label: "Site Name", name: "site_name", widget: "string", default: "ScholarPath" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Facebook Page URL", name: "facebook_url", widget: "string" }
+          - { label: "YouTube Channel URL", name: "youtube_url", widget: "string" }
+          - { label: "Facebook Followers Count", name: "fb_followers", widget: "string", default: "26K" }
+          - { label: "YouTube Subscribers Count", name: "yt_subscribers", widget: "string", default: "7K" }
+          - { label: "Total Scholarships Listed", name: "total_scholarships", widget: "string", default: "100+" }
+          - { label: "Countries Covered", name: "countries_covered", widget: "string", default: "50+" }
